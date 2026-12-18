@@ -1,119 +1,83 @@
-# Medical Health Management Blockchain Dapp
+# ERES: Decentralized Health Records with AI Diagnosis
 
-Build & Deploy a Medical Health Management Blockchain Dapp | Solidity, Hardhat, Next.js, Context AP and web3 providers
+ERES is a health-records dApp with three portals (Admin, Doctor and Patient). Records, appointments and prescriptions are stored in a Solidity smart contract, documents go to IPFS, and the app includes a skin-disease detection screen backed by a Python model I trained.
 
-In this comprehensive tutorial, we will guide you through the process of building and deploying a Medical Health Management Dapp on the blockchain. This step-by-step video covers everything from setting up the development environment to deploying the smart contracts and building a user-friendly frontend. Here's what we'll cover:
+Final-year B.Tech project (Dec 2024 - May 2025).
 
-## Project Overview
+## What it does
 
-![alt text]([https://ibb.co/ycNfXv8r](https://drive.google.com/file/d/1rWEZ-6MQnbgBfPQ0EC__BOsfVYYMnUvq/view?usp=sharing))
+**Admin**
+- Approves doctor registrations and sets registration and appointment fees
+- Manages the medicine catalogue (price, stock, discount, active status)
 
-Kindly follow the following Instructions to run the project in your system and install the necessary requirements
+**Doctor**
+- Registers with a profile (stored on IPFS) and waits for admin approval
+- Sees booked appointments, completes them and prescribes medicine
+- Updates a patient's medical history
 
-- [Final Source Code](https://starlit-zuccutto-c5e6b5.netlify.app/)
+**Patient**
+- Registers, books appointments with approved doctors and views prescriptions
+- Buys prescribed medicine from the in-app shop and keeps an order history
 
+**Shared**
+- Wallet login (Web3Modal + ethers.js); the contract enforces role permissions with `onlyAdmin` / `onlyDoctor` modifiers
+- On-chain notifications and one-to-one chat between users
+- AI assistant chat (OpenAI API)
+- **Skin disease detection:** upload a skin image and get the predicted condition, a confidence score, causes and suggested next steps
 
-```
-  Setup & Demo Of Project
-```
+## AI model
 
-#### Install Vs Code Editor
+I trained the skin-cancer detection model in Python on 10,108 labelled skin-lesion images. It reached 93% accuracy. The model runs as a separate Python service with a `/predict` endpoint, and the frontend (`Components/Global/SymptomChecker/SkinDetection.jsx`) sends the uploaded image to that endpoint. The training code is not in this repo yet.
 
-```https://code.visualstudio.com/download
-  GET: VsCode Editor
-```
+## Tech stack
 
-#### NodeJs & NPM Version
+| Layer | Tools |
+|---|---|
+| Smart contract | Solidity 0.8.17, Hardhat (local node + Holesky testnet) |
+| Frontend | Next.js 13, React 18, React Context, ethers.js v5, Web3Modal |
+| Storage | IPFS via Pinata |
+| AI | Python model service (skin detection), OpenAI API (chat) |
 
-```https://nodejs.org/en/download
-  NodeJs: v18.12.1
-  NPM: 8.19.2
-```
-
-#### Pinata
-
-```https://pinata.cloud
- GET PINATA API KEY
- GET PINATA SECRET KEY
-```
-
-#### Clone Starter File
-
-```https://github.com/Rohan334-pro/medical
-  GET: Project Starter File Download
-```
-
-
-## Final Code Instruction
-
-If you download the final source code then you can follow the following instructions to run the Dapp successfully
-
-
-
-
-
-#### Install Vs Code Editor
+## Project structure
 
 ```
-  GET: VsCode Editor
-  URL: https://code.visualstudio.com/download
+contracts/Medical.sol      smart contract: doctors, patients, appointments, prescriptions, medicine, chat
+scripts/deploy.js          Hardhat deploy script
+Context/                   contract ABI, constants and the React context that talks to the chain
+Components/Global/         Admin, Doctor, Patient, Shop, Chat, AI and SkinDetection screens
+pages/                     Next.js pages
 ```
 
-#### NodeJs & NPM Version
+## Run it locally
 
-```
-  NodeJs: v18.17.1 (MUST)
-  VIDEO: https://youtu.be/PIR0oBVowXU?si=_jVYKmd94tPjmuQR
-  NPM: 8.19.2
-  URL: https://nodejs.org/en/download
-```
+Requirements: Node.js 18, a browser wallet such as MetaMask, Pinata API keys and an OpenAI API key.
 
-#### Test Faucets
-
-Alchemy will provide you with some free test faucets which you can transfer to your wallet address for deploying the contract
-
+```bash
+npm install
+npx hardhat node                  # terminal 1: local chain
+npm run deploy-local              # terminal 2: deploy the contract
+npm run dev                       # start the app on http://localhost:3000
 ```
 
-Get: Free Test Faucets
-URL: https://www.theblockchaincoders.com/resource
+Create a `.env` (never commit it) with:
 
 ```
-
-#### RemixID
-
-We are using RemixID for deploying the contract and generation of the ABI in the project, but you can use any other tools like Hardhat, etc.
-
-```https://remix-project.org
-  OPEN: RemixID
+NEXT_PUBLIC_HEALTH_CARE=...             # contract address printed by the deploy script
+NEXT_PUBLIC_ADMIN_ADDRESS=...           # wallet address of the admin
+NEXT_PUBLIC_NETWORK=...
+NEXT_PUBLIC_CURRENCY=...
+NEXT_PUBLIC_DOCTOR_REGISTER_FEE=...
+NEXT_PUBLIC_PATIENT_REGISTER_FEE=...
+NEXT_PUBLIC_PATIENT_APPOINMENT_FEE=...
+NEXT_PUBLIC_PINATA_AIP_KEY=...
+NEXT_PUBLIC_PINATA_SECRECT_KEY=...
+NEXT_PUBLIC_OPEN_AI_KEY=...
+HOLESKY_URL=...                         # only for testnet deploys
+PRIVATE_KEY=...                         # only for testnet deploys
 ```
 
-#### RPU URL PROVIDER
+To use skin detection, start the Python model service and set `BASE_URL` in `SkinDetection.jsx` to its address.
 
-```
-  NAME: ANKR.COM
-  URL: https://www.ankr.com/rpc/
-```
+## Author
 
-#### OPEN AI
-
-```https://platform.openai.com/docs/api-reference/introduction
-  # OPEN AI KEY
-  URL: https://platform.openai.com/docs/api-reference/introduction
-  NEXT_PUBLIC_OPEN_AI_KEY=YOUR_OPEN_AI_KEY 
-```
-
-#### Pinata IPFS
-
-```https://www.pinata.cloud/
-  # PINATE KEYS
-  URL: https://www.pinata.cloud/
-  NEXT_PUBLIC_PINATA_AIP_KEY = YOUR_PINATA_API_KEY 
-  NEXT_PUBLIC_PINATA_SECRECT_KEY = YOUR_PINATA_SECRECT_KEY  
-```
-
-
-
-## Authors
-
-- [@Rohan334](https://github.com/Rohan334-pro/medical)
-
+Rohan Kumbhar · [LinkedIn](https://linkedin.com/in/rohan-kumbhar-dev) · [GitHub](https://github.com/Rohan334-pro)
