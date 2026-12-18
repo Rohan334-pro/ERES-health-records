@@ -4,6 +4,18 @@ ERES is a health-records dApp with three portals (Admin, Doctor and Patient). Re
 
 Final-year B.Tech project (Dec 2024 - May 2025).
 
+## Screenshots
+
+Taken from a local run on a Hardhat test chain with sample data.
+
+| Patient dashboard | Doctor profile |
+|---|---|
+| ![Patient dashboard](screenshots/02-patient-dashboard.jpg) | ![Doctor profile](screenshots/05-doctor-profile.jpg) |
+| **Appointments** | **Medicine shop** |
+| ![Appointments](screenshots/03-appointments.jpg) | ![Medicine shop](screenshots/04-medicine-shop.jpg) |
+| **Wallet welcome screen** | **Skin disease detection** |
+| ![Welcome screen](screenshots/01-welcome.jpg) | ![Skin detection](screenshots/06-skin-detection.jpg) |
+
 ## What it does
 
 **Admin**
